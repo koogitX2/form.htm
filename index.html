@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+
+        .main {
+            width: 400px;
+            margin: 100px auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .text {
+            margin-top: 15px;
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 200px;
+            padding: 5px;
+            background-color: aliceblue;
+            border-radius: 5px;
+        }
+        #add {
+            margin-left: 5px;
+            padding: 5px 10px;
+            background-color: blue;
+            color:white;
+        }
+        #del {
+            margin-left: 5px;
+            padding: 5px 10px;
+            background-color: green;
+            color:white;
+        }
+
+      
+        ul { margin-left: 50px;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h1>Dynamic Web Page</h1>
+        <div class="text"> 
+            <input type="text" id="text1">
+            <button id="add">추가</button>
+            <button id="del">삭제</button>
+        </div>
+        <ul id="list">
+        </ul>
+    </div>
+    <script>
+        window.onload = function(){
+            let input = document.getElementById("text1");
+            let add = document.getElementById("add");
+            let del = document.getElementById("del");
+            let list1 = document.getElementById("list");
+
+            add.onclick = function() {
+                let a = input.value.trim();
+                if (a !== "") {
+                    let list2 = document.createElement("li");
+                    list2.textContent = a;
+                    list1.appendChild(list2);
+                    input.value = "";
+                } else {
+                    alert("!!!!!!!!");
+                }
+            };
+            del.onclick = function() {
+                list1.textContent = "";
+            };
+        }
+    </script>
+</body>
+</html>
